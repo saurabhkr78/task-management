@@ -10,6 +10,42 @@ A RESTful task management API built with Go, Fiber, and PostgreSQL.
 - PostgreSQL Database with GORM ORM
 - Simple Frontend UI
 
+## Database Models
+
+### ER Model (Entity-Relationship)
+
+The database consists of two main entities: **User** and **Task**.
+
+-   **User**: Represents a registered user of the application.
+-   **Task**: Represents a task created by a user.
+-   **Relationship**: One-to-Many (1:N) between `User` and `Task`. A single user can have multiple tasks, but each task belongs to only one user.
+
+### Relational Schema
+
+#### 1. Users Table (`users`)
+
+| Column       | Type        | Constraints                    | Description                                |
+| :----------- | :---------- | :----------------------------- | :----------------------------------------- |
+| `id`         | SERIAL      | PRIMARY KEY                    | Unique identifier for the user.            |
+| `created_at` | TIMESTAMPTZ |                                | Timestamp when the user was created.       |
+| `updated_at` | TIMESTAMPTZ |                                | Timestamp when the user was last updated.  |
+| `deleted_at` | TIMESTAMPTZ | NULLABLE                       | Timestamp for soft deletes (GORM default). |
+| `username`   | VARCHAR     | UNIQUE, NOT NULL               | The user's login username.                 |
+| `password`   | VARCHAR     | NOT NULL                       | The user's hashed password (bcrypt).       |
+
+#### 2. Tasks Table (`tasks`)
+
+| Column        | Type        | Constraints                     | Description                                |
+| :------------ | :---------- | :------------------------------ | :----------------------------------------- |
+| `id`          | SERIAL      | PRIMARY KEY                     | Unique identifier for the task.            |
+| `created_at`  | TIMESTAMPTZ |                                 | Timestamp when the task was created.       |
+| `updated_at`  | TIMESTAMPTZ |                                 | Timestamp when the task was last updated.  |
+| `deleted_at`  | TIMESTAMPTZ | NULLABLE                        | Timestamp for soft deletes.                |
+| `title`       | VARCHAR     | NOT NULL                        | Title of the task.                         |
+| `description` | TEXT        |                                 | Detailed description of the task.          |
+| `status`      | VARCHAR     | DEFAULT 'pending'               | Current status of the task.                |
+| `user_id`     | INTEGER     | FOREIGN KEY (refs `users`.`id`) | ID of the user who owns this task.         |
+
 ## Prerequisites
 
 - Go 1.18+
